@@ -17,7 +17,7 @@ function ServiceCard({service:s}:{service:Service}) {
     <p className="offer">{s.offer}</p><p className="description">{s.description}</p>
     {s.benefits.length>0&&<ul>{s.benefits.map(b=><li key={b}><Check size={14}/>{b}</li>)}</ul>}
     {s.terms&&<p className="terms">{s.terms}</p>}
-    {s.connectUrl&&<a className="connect-button" href={s.connectUrl} target="_blank" rel="noopener noreferrer">Подключить <ArrowUpRight size={18}/></a>}
+    {s.connectUrl&&<a className="connect-button" href={s.id==='S01'?'/idocs':s.connectUrl} target={s.id==='S01'?undefined:'_blank'} rel={s.id==='S01'?undefined:'noopener noreferrer'}>Подключить <ArrowUpRight size={18}/></a>}
     <button className="close-card" aria-label="Закрыть подробности" onClick={()=>{setSuppressed(true);setOpen(false);}}><X size={16}/></button>
    </div>
   </div>
